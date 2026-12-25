@@ -1,0 +1,21 @@
+spring:
+  application:
+    name: helpdesk
+  datasource:
+    url: ${DB_URL:jdbc:postgresql://localhost:5432/helpdesk}
+    username: ${DB_USER:helpdesk}
+    password: ${DB_PASSWORD:helpdesk}
+  jpa:
+    open-in-view: false
+    hibernate:
+      ddl-auto: validate
+  flyway:
+    # Demo data is a repeatable migration that only the demo profile can see.
+    ignore-migration-patterns: "repeatable:missing"
+server:
+  servlet:
+    session:
+      timeout: 8h
+      cookie:
+        http-only: true
+        same-site: lax

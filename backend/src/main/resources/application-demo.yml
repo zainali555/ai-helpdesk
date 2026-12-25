@@ -1,0 +1,4 @@
+# Adds demo accounts with a published password. Never use on a real deployment.
+spring:
+  flyway:
+    locations: classpath:db/migration,classpath:db/demo
