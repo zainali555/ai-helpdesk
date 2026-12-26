@@ -50,6 +50,7 @@ Backend packages: `auth`, `ticket`, `knowledge`, `ai`, `eval`. `ticket` never de
 **Data:** `users`, `tickets`, `ticket_messages`, `help_articles`, `ai_suggestions`, `ai_suggestion_sources`, `vector_store`. Flyway owns every table, including the vector table.
 
 - Status: `OPEN → IN_PROGRESS → RESOLVED`
+- Resolving needs a category, a priority and at least one reply, and only the assigned agent can do it. Another agent can take over by reassigning the ticket first.
 - Category: `ACCOUNT, HARDWARE, SOFTWARE, NETWORK, OTHER`
 - Priority: `LOW, MEDIUM, HIGH, URGENT`, with written definitions used in both the prompt and the evaluation labels
 

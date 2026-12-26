@@ -40,7 +40,7 @@ export default function LoginPage({ onLogin }: { onLogin: (user: User) => void }
           />
         </label>
         {error && <p role="alert">{error}</p>}
-        <button disabled={busy}>Log in</button>
+        <button className="primary" disabled={busy}>Log in</button>
       </form>
     </main>
   )

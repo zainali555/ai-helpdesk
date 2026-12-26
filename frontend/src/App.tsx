@@ -1,8 +1,12 @@
 import { useEffect, useState } from 'react'
 import { Navigate, Route, Routes } from 'react-router'
 import { currentUser, logout, type User } from './api/auth'
+import { SESSION_EXPIRED } from './api/client'
+import AgentTicketPage from './pages/AgentTicketPage'
 import LoginPage from './pages/LoginPage'
+import MyTicketPage from './pages/MyTicketPage'
 import MyTicketsPage from './pages/MyTicketsPage'
+import NewTicketPage from './pages/NewTicketPage'
 import QueuePage from './pages/QueuePage'
 
 type Session = { state: 'loading' } | { state: 'error' } | { state: 'ready'; user: User | null }
@@ -14,6 +18,10 @@ export default function App() {
     currentUser()
       .then((user) => setSession({ state: 'ready', user }))
       .catch(() => setSession({ state: 'error' }))
+
+    const showLogin = () => setSession({ state: 'ready', user: null })
+    window.addEventListener(SESSION_EXPIRED, showLogin)
+    return () => window.removeEventListener(SESSION_EXPIRED, showLogin)
   }, [])
 
   if (session.state === 'loading') return <p className="notice">Loading…</p>
@@ -50,9 +58,16 @@ export default function App() {
       <main>
         <Routes>
           {user.role === 'AGENT' ? (
-            <Route path="/queue" element={<QueuePage />} />
+            <>
+              <Route path="/queue" element={<QueuePage />} />
+              <Route path="/queue/:id" element={<AgentTicketPage user={user} />} />
+            </>
           ) : (
-            <Route path="/tickets" element={<MyTicketsPage />} />
+            <>
+              <Route path="/tickets" element={<MyTicketsPage />} />
+              <Route path="/tickets/new" element={<NewTicketPage />} />
+              <Route path="/tickets/:id" element={<MyTicketPage />} />
+            </>
           )}
           <Route path="*" element={<Navigate to={home} replace />} />
         </Routes>

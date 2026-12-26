@@ -1,34 +1,8 @@
-import { render, screen } from '@testing-library/react'
+import { screen } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
-import { MemoryRouter } from 'react-router'
 import { beforeEach, expect, test, vi } from 'vitest'
 import { login } from './api/auth'
-import App from './App'
-
-const uma = { id: 1, email: 'uma@example.com', displayName: 'Uma User', role: 'USER' }
-const amir = { id: 2, email: 'amir@example.com', displayName: 'Amir Agent', role: 'AGENT' }
-
-type Reply = { status: number; body?: unknown }
-
-/** Answers each "METHOD path" with its queued replies, in order. */
-function mockApi(replies: Record<string, Reply[]>) {
-  const fetchMock = vi.fn(async (path: string, init?: RequestInit) => {
-    const key = `${init?.method ?? 'GET'} ${path}`
-    const reply = replies[key]?.shift()
-    if (!reply) throw new Error(`Unexpected request: ${key}`)
-    return new Response(reply.body ? JSON.stringify(reply.body) : null, { status: reply.status })
-  })
-  vi.stubGlobal('fetch', fetchMock)
-  return fetchMock
-}
-
-function renderAt(path: string) {
-  render(
-    <MemoryRouter initialEntries={[path]}>
-      <App />
-    </MemoryRouter>,
-  )
-}
+import { amir, mockApi, renderAt, uma } from './test-utils'
 
 async function submitLogin() {
   await userEvent.type(await screen.findByLabelText('Email'), 'uma@example.com')
@@ -44,6 +18,7 @@ test('logs a user in, sending the CSRF token, and shows their tickets page', asy
   const fetchMock = mockApi({
     'GET /api/auth/me': [{ status: 401 }, { status: 200, body: uma }],
     'POST /api/auth/login': [{ status: 204 }],
+    'GET /api/tickets': [{ status: 200, body: [] }],
   })
   renderAt('/')
   await submitLogin()
@@ -76,13 +51,19 @@ test('says so when the server is down, instead of blaming the password', async (
 })
 
 test('sends agents to the queue', async () => {
-  mockApi({ 'GET /api/auth/me': [{ status: 200, body: amir }] })
+  mockApi({
+    'GET /api/auth/me': [{ status: 200, body: amir }],
+    'GET /api/agent/tickets?view=ACTIVE': [{ status: 200, body: [] }],
+  })
   renderAt('/')
   expect(await screen.findByRole('heading', { name: 'Ticket queue' })).toBeInTheDocument()
 })
 
 test('keeps users out of the agent queue', async () => {
-  mockApi({ 'GET /api/auth/me': [{ status: 200, body: uma }] })
+  mockApi({
+    'GET /api/auth/me': [{ status: 200, body: uma }],
+    'GET /api/tickets': [{ status: 200, body: [] }],
+  })
   renderAt('/queue')
   expect(await screen.findByRole('heading', { name: 'My tickets' })).toBeInTheDocument()
 })
@@ -90,6 +71,7 @@ test('keeps users out of the agent queue', async () => {
 test('logging out returns to the login form', async () => {
   mockApi({
     'GET /api/auth/me': [{ status: 200, body: uma }],
+    'GET /api/tickets': [{ status: 200, body: [] }],
     'POST /api/auth/logout': [{ status: 204 }],
   })
   renderAt('/')
@@ -111,4 +93,13 @@ test('fetches a new CSRF token when logout has removed the old one', async () =>
 
   await login('uma@example.com', 'secret').catch(() => {})
   expect(sent).toEqual(['fresh-token'])
+})
+
+test('an expired session returns to the login form', async () => {
+  mockApi({
+    'GET /api/auth/me': [{ status: 200, body: uma }],
+    'GET /api/tickets': [{ status: 401 }],
+  })
+  renderAt('/')
+  expect(await screen.findByLabelText('Email')).toBeInTheDocument()
 })

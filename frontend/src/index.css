@@ -32,7 +32,7 @@ h1 { font-size: 1.5rem; margin: 0 0 1rem; }
 form { display: grid; gap: 1rem; }
 label { display: grid; gap: 0.25rem; font-weight: 600; }
 
-input, button {
+input, textarea, select, button, .button {
   font: inherit;
   padding: 0.5rem 0.75rem;
   border: 1px solid var(--line);
@@ -41,8 +41,37 @@ input, button {
   color: inherit;
 }
 
-button { cursor: pointer; }
+button, .button { cursor: pointer; }
+textarea { resize: vertical; }
+a { color: var(--accent); }
+.button { text-decoration: none; }
 button:disabled { opacity: 0.6; cursor: default; }
-form button { background: var(--accent); border-color: var(--accent); color: #fff; }
+button.primary, a.button { background: var(--accent); border-color: var(--accent); color: #fff; }
 :focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 [role='alert'] { color: var(--danger); margin: 0; }
+
+.heading { display: flex; justify-content: space-between; align-items: center; gap: 1rem; margin: 0.5rem 0 1rem; }
+.heading h1 { margin: 0; overflow-wrap: anywhere; }
+.muted { color: var(--muted); margin: 0 0 0.5rem; }
+.actions { display: flex; gap: 0.75rem; }
+.fields { display: grid; grid-template-columns: repeat(auto-fit, minmax(10rem, 1fr)); gap: 1rem; margin: 1rem 0; }
+
+.card { background: var(--surface); border: 1px solid var(--line); border-radius: 8px; padding: 1rem; margin: 0; }
+.message { white-space: pre-wrap; overflow-wrap: anywhere; margin: 0; }
+.messages { list-style: none; padding: 0 0 0 2rem; margin: 1rem 0; display: grid; gap: 1rem; }
+.card + form { margin-top: 1rem; }
+
+.tabs { display: flex; gap: 1rem; margin-bottom: 1rem; }
+.tabs a { padding-bottom: 0.25rem; text-decoration: none; }
+.tabs [aria-current] { color: inherit; font-weight: 600; border-bottom: 2px solid var(--accent); }
+
+table { width: 100%; border-collapse: collapse; background: var(--surface); border: 1px solid var(--line); }
+th, td { padding: 0.6rem 0.75rem; text-align: left; border-bottom: 1px solid var(--line); }
+th { color: var(--muted); font-size: 0.85rem; }
+td:first-child { overflow-wrap: anywhere; }
+
+.badge { padding: 0.1rem 0.6rem; border-radius: 999px; font-size: 0.85rem; white-space: nowrap; background: #e6eaf0; }
+.badge-open, .badge-medium { background: #dbe8fb; }
+.badge-in_progress, .badge-high { background: #fdebc8; }
+.badge-resolved { background: #d6f0dc; }
+.badge-urgent { background: #f9d7d5; }

@@ -36,7 +36,7 @@ class AuthIntegrationTest {
 
 	@BeforeEach
 	void createUsers() {
-		jdbc.sql("DELETE FROM users").update();
+		jdbc.sql("TRUNCATE users CASCADE").update();
 		insertUser("uma@example.com", "Uma User", "USER");
 		insertUser("amir@example.com", "Amir Agent", "AGENT");
 	}

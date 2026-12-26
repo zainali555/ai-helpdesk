@@ -1,6 +1,6 @@
 # AI-assisted helpdesk
 
-A helpdesk where AI suggests a category, a priority and a draft reply, and an agent approves everything before it is sent. Work in progress: login is done, ticketing is next. See [the design](docs/design.md).
+A helpdesk where AI suggests a category, a priority and a draft reply, and an agent approves everything before it is sent. Work in progress: login and ticketing work, and the AI part is next. See [the design](docs/design.md).
 
 ## Run it for development
 

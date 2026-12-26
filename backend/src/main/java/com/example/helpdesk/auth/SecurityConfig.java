@@ -21,7 +21,8 @@ class SecurityConfig {
 		return http
 			.authorizeHttpRequests(requests -> requests
 				.requestMatchers("/actuator/health", "/error").permitAll()
-				.requestMatchers("/api/agents/**").hasRole(Role.AGENT.name())
+				.requestMatchers("/api/agents/**", "/api/agent/**").hasRole(Role.AGENT.name())
+				.requestMatchers("/api/tickets/**").hasRole(Role.USER.name())
 				.anyRequest().authenticated())
 			.formLogin(login -> login
 				.loginProcessingUrl("/api/auth/login")
