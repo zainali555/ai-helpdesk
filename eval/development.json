@@ -1,0 +1,66 @@
+[
+  {
+    "id": "dev-1",
+    "title": "Codes go to my old phone",
+    "description": "I got a new phone and gave the old one back last week. Now I cannot sign in because the codes do not reach me. I cannot work at all.",
+    "category": "ACCOUNT",
+    "priority": "HIGH",
+    "article": "sign-in-codes"
+  },
+  {
+    "id": "dev-2",
+    "title": "Access to the design folder",
+    "description": "I start helping the design team next month. How do I get into their folder?",
+    "category": "ACCOUNT",
+    "priority": "LOW",
+    "article": "folder-access"
+  },
+  {
+    "id": "dev-3",
+    "title": "Printer on floor 2 prints stripes",
+    "description": "All pages from the printer in room 2.20 have grey stripes. We can read them, but we cannot give them to customers and have to walk to floor 3.",
+    "category": "HARDWARE",
+    "priority": "MEDIUM",
+    "article": "printer-problems"
+  },
+  {
+    "id": "dev-4",
+    "title": "Laptop was stolen on the train",
+    "description": "My bag with my work laptop was stolen on the train an hour ago. There are customer files on it.",
+    "category": "HARDWARE",
+    "priority": "URGENT",
+    "article": "lost-device"
+  },
+  {
+    "id": "dev-5",
+    "title": "Presentation program freezes",
+    "description": "The presentation program freezes when I add a picture. I restart it several times a day and it slows me down.",
+    "category": "SOFTWARE",
+    "priority": "MEDIUM",
+    "article": "program-crashes"
+  },
+  {
+    "id": "dev-6",
+    "title": "VPN refuses my new password",
+    "description": "I changed my password yesterday. Since then the VPN says that sign-in failed, so I cannot reach the finance system. The invoices have to go out today.",
+    "category": "NETWORK",
+    "priority": "HIGH",
+    "article": "vpn"
+  },
+  {
+    "id": "dev-7",
+    "title": "No internet on the third floor",
+    "description": "The wifi disappeared on the whole third floor ten minutes ago. None of us can work.",
+    "category": "NETWORK",
+    "priority": "URGENT",
+    "article": "wifi"
+  },
+  {
+    "id": "dev-8",
+    "title": "Vending machine took my money",
+    "description": "The snack machine next to the stairs kept my two euros. Who can I ask about this?",
+    "category": "OTHER",
+    "priority": "LOW",
+    "article": null
+  }
+]

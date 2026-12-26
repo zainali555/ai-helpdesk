@@ -9,6 +9,7 @@ import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.status;
 
 import com.example.helpdesk.TestcontainersConfiguration;
+import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -96,6 +97,12 @@ class AuthIntegrationTest {
 	@Test
 	void anonymousCannotListAgents() throws Exception {
 		mvc.perform(get("/api/agents")).andExpect(status().isUnauthorized());
+	}
+
+	/** Other test classes share this database. */
+	@AfterEach
+	void removeUsers() {
+		jdbc.sql("TRUNCATE users CASCADE").update();
 	}
 
 	private MockHttpSession loginAs(String email) throws Exception {

@@ -1,0 +1,13 @@
+# Uses any OpenAI-compatible API for classification and drafts. Ticket text is sent to that provider.
+# Search still uses nomic-embed-text through Ollama, so the stored vectors stay valid.
+spring:
+  ai:
+    model:
+      chat: openai
+    openai:
+      api-key: ${OPENAI_API_KEY}
+      base-url: ${OPENAI_BASE_URL:https://api.openai.com/v1}
+      timeout: 60s
+      max-retries: 1
+      chat:
+        model: ${OPENAI_MODEL}

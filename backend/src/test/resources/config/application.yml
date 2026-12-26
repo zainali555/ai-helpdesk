@@ -1,0 +1,13 @@
+# Read in addition to the main application.yml. Tests never call a real model: AI is off unless a
+# test switches it on, and then it talks to FakeModelServer.
+helpdesk:
+  ai:
+    enabled: false
+    schedule: false
+spring:
+  ai:
+    model:
+      chat: none
+      embedding: none
+    vectorstore:
+      type: none

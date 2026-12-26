@@ -1,0 +1,11 @@
+# Ticketing without any AI.
+helpdesk:
+  ai:
+    enabled: false
+spring:
+  ai:
+    model:
+      chat: none
+      embedding: none
+    vectorstore:
+      type: none

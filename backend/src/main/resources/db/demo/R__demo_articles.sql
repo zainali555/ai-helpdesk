@@ -1,0 +1,35 @@
+-- Help articles of a made-up company. An article whose text changed is indexed again.
+INSERT INTO help_articles (slug, title, body)
+VALUES
+    ('reset-password', 'Reset your password',
+     'Choose "Forgot password" on the sign-in page and enter your work email address. The link we send works for 30 minutes. Pick a password of at least 14 characters that you have not used before. Afterwards, sign out and in again on your phone and laptop, because apps that still have the old password can lock your account.'),
+    ('locked-account', 'Unlock a locked account',
+     'An account locks after five wrong passwords. It unlocks by itself after 15 minutes, so wait before you try again. If it keeps locking, a phone, mail app or VPN profile is probably still using an old password. Update the password there. If that does not help, the helpdesk can see which device is causing it.'),
+    ('sign-in-codes', 'Set up sign-in codes on a new phone',
+     'Sign-in codes come from the authenticator app and do not move to a new phone by themselves. If you still have the old phone, open Security settings, choose "Add device" and scan the code with the new phone. If you no longer have the old phone, the helpdesk has to check your identity on a video call before resetting the codes.'),
+    ('folder-access', 'Get access to a shared folder',
+     'Every shared folder has an owner who decides who may use it. Right-click the folder, choose "Request access" and say why you need it. The owner gets an email and usually answers within one working day. The helpdesk cannot give access without the owner''s approval.'),
+    ('report-phishing', 'Report a suspicious email',
+     'Do not open links or attachments. Choose "Report phishing" in the mail program, which sends the email to the security team and removes it. If you already clicked a link or entered your password, change your password right away and call the security team on extension 555. Do this even if nothing strange seems to have happened.'),
+    ('lost-device', 'Lost or stolen laptop or phone',
+     'Call the security team on extension 555 as soon as you notice, also at night. They lock the device and erase it remotely. Then change your password. For a theft, report it to the police and send the report number to the helpdesk. You can borrow a replacement laptop from the IT desk in room 1.05.'),
+    ('laptop-power', 'Laptop does not start or charge',
+     'Unplug the charger and any docking station, hold the power button for 20 seconds, then connect the charger directly to the laptop and wait 10 minutes. If the charging light stays off, try another charger from the IT desk in room 1.05. If it still does not start, bring it to the IT desk for a loan laptop. Your files are kept in cloud storage.'),
+    ('external-screen', 'External screen or docking station not working',
+     'Check that the docking station has power and that its cable is in the laptop''s USB-C port with the lightning symbol. Unplug the dock for 30 seconds and connect it again. Then press Windows+P and choose "Extend". If the screen works when connected directly to the laptop, the dock is faulty and the IT desk will replace it.'),
+    ('printer-problems', 'Fix common printer problems',
+     'If a job is stuck, open the print queue, cancel all jobs and print again. If the printer is missing, choose "Add printer" and search for its room number while on the office network. For paper jams, open only the front cover. For blank or striped pages, tell the helpdesk the room number so that the toner can be replaced.'),
+    ('install-software', 'Install software',
+     'Open the Software Center from the Start menu and choose the program. Installing needs no administrator rights and takes about 10 minutes. If the program is not listed, send the helpdesk its name and why you need it. New software needs approval from your manager and a security check, which takes about five working days.'),
+    ('software-licence', 'Licence expired or missing',
+     'If a program says that its licence has expired, sign out of the program and sign in again with your work email address. Licences are assigned to your account, not to your laptop. If the message stays, tell the helpdesk which program it is. A new paid licence needs approval from your manager.'),
+    ('program-crashes', 'A program crashes or freezes',
+     'Close the program completely, using Task Manager if needed, and restart your laptop. Install any updates from the Software Center. For a spreadsheet or document program, hold Ctrl while starting it to open it without add-ins. If that works, switch the add-ins off one by one to find the cause. Unsaved documents are usually offered for recovery.'),
+    ('vpn', 'Connect to the VPN',
+     'You need the VPN outside the office for shared drives and the finance system, but not for email. Open the VPN client, choose the "Office" profile and approve the prompt on your phone. After a password change, remove the saved profile and sign in again. If it stays on "Connecting", the network may block VPN, so try a phone hotspot.'),
+    ('wifi', 'Connect to the office wifi',
+     'Choose the network "Office" and sign in with your work email address and password. "Office-Guest" is only for visitors and does not reach internal systems. If the connection is slow or drops, forget the network, restart wifi and connect again. If a whole room has no wifi, tell the helpdesk the room number, because an access point may be down.'),
+    ('mailbox-full', 'Mailbox is full',
+     'A mailbox holds 50 GB. When it is full you can no longer send or receive email. Empty the Deleted Items folder first, then sort by size and delete large attachments that you have saved elsewhere. Choose "Online archive" to move email older than two years. It can take an hour before email arrives again.')
+ON CONFLICT (slug) DO UPDATE SET title = excluded.title, body = excluded.body, indexed_at = NULL
+WHERE (help_articles.title, help_articles.body) IS DISTINCT FROM (excluded.title, excluded.body);

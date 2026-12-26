@@ -58,7 +58,7 @@ Backend packages: `auth`, `ticket`, `knowledge`, `ai`, `eval`. `ticket` never de
 
 **AI flow**
 1. A ticket is saved together with a `PENDING` suggestion, and the user gets an immediate response.
-2. A background worker retrieves the top 3 help articles and the top 2 resolved tickets, searched separately so neither crowds out the other.
+2. A background worker retrieves the top 3 help articles and the top 2 example tickets, searched separately so neither crowds out the other.
 3. The model returns category and priority as schema-constrained JSON, then writes a draft from the retrieved text.
 4. The suggestion becomes `READY` or `FAILED`. No database transaction stays open during model calls.
 
@@ -68,10 +68,10 @@ Backend packages: `auth`, `ticket`, `knowledge`, `ai`, `eval`. `ticket` never de
 
 **When AI is unavailable**
 - Startup makes no model call, so the vector size (768) is set explicitly.
-- Spring AI retries up to 10 times with long waits by default. We reduce that and add a timeout.
+- Spring AI retries up to 10 times with long waits by default. We switch that off and add a timeout.
 - Failures show "AI suggestion unavailable" with a Retry button. Manual replies always work.
-- Suggestions interrupted by a restart become `FAILED`, so they can be retried.
-- Articles and resolved tickets are indexed by a scheduled job that picks up anything not yet indexed, so it catches up after an outage.
+- Pending suggestions are rows in the database, so a restart does not lose them.
+- Articles and example tickets are indexed by a scheduled job that picks up anything not yet indexed, so it catches up after an outage.
 - A `no-ai` profile turns AI off completely.
 
 **Configurable provider:** business code uses only Spring AI interfaces. Ollama is the default. The `openai` profile supports any OpenAI-compatible API and is the fallback if the local model is too slow, so it is a required part of milestone 3. I can test the wiring for free against Ollama's own compatible endpoint; testing a real hosted provider needs your API key, supplied as an environment variable and never committed. With a hosted provider, ticket text leaves the laptop, which the README will say. Embeddings stay on `nomic-embed-text`; changing that model means re-indexing, and a migration if the vector size differs.
@@ -87,7 +87,9 @@ It runs locally and not in CI, because it needs the model. With 30 tickets, one 
 
 **Left out:** sign-up, email, attachments, user follow-up messages, reopening tickets, article editing, live updates (the page polls) and cloud deployment.
 
-**Known limitation:** a draft based on a resolved ticket could repeat another person's details. The demo data is fictional and an agent reviews every draft, but real use would need redaction. The README will mention it.
+**Resolved tickets are opt-in:** the AI only uses a resolved ticket if the agent chose it as an example when resolving. The default is no.
+
+**Known limitation:** a draft based on an example ticket could still repeat another person's details. Choosing examples and reviewing drafts reduce that risk, but real use would need redaction. The README will mention it.
 
 ## Model check (milestone 1)
 

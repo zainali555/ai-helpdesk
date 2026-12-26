@@ -1,0 +1,17 @@
+# Runs an evaluation and exits. Use it together with the demo profile: demo,eval. It has its own database, so tickets from normal use cannot
+# influence the result. See eval/README.md.
+spring:
+  datasource:
+    url: ${EVAL_DB_URL:jdbc:postgresql://localhost:5432/helpdesk_eval}
+server:
+  port: 0
+logging:
+  level:
+    root: warn
+helpdesk:
+  ai:
+    schedule: false
+  eval:
+    file: ../eval/development.json
+    reports: ../eval/reports
+    drafts: false

@@ -52,6 +52,9 @@ public class Ticket {
 
 	private Instant resolvedAt;
 
+	/** Whether the AI may use this ticket and its answer as an example for other tickets. */
+	private boolean aiExample;
+
 	/** Lets us reject changes from an agent who was looking at an outdated ticket. */
 	@Version
 	private int version;
@@ -94,7 +97,7 @@ public class Ticket {
 	}
 
 	/** Only the assigned agent may resolve. Another agent has to take the ticket over first. */
-	void resolve(User agent) {
+	void resolve(User agent, boolean useAsExample) {
 		requireNotResolved();
 		if (assignedTo == null || !assignedTo.getId().equals(agent.getId())) {
 			throw new TicketConflictException("Only the assigned agent can resolve this ticket.");
@@ -106,6 +109,7 @@ public class Ticket {
 			throw new TicketConflictException("Reply to the user before resolving the ticket.");
 		}
 		status = Status.RESOLVED;
+		aiExample = useAsExample;
 		resolvedAt = Instant.now();
 		updatedAt = resolvedAt;
 	}

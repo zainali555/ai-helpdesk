@@ -89,7 +89,7 @@ class AgentTicketController {
 	@PostMapping("/{id}/resolve")
 	Detail resolve(@AuthenticationPrincipal LoggedInUser agent, @PathVariable Long id,
 			@Valid @RequestBody Resolution resolution) {
-		service.resolve(id, resolution.version(), agent.getId());
+		service.resolve(id, resolution.version(), agent.getId(), Boolean.TRUE.equals(resolution.useAsExample()));
 		return detail(id);
 	}
 
@@ -125,7 +125,8 @@ class AgentTicketController {
 	record Reply(@NotNull Integer version, @NotBlank @Size(max = 10000) String body) {
 	}
 
-	record Resolution(@NotNull Integer version) {
+	/** @param useAsExample whether the AI may use this ticket for others; no if left out */
+	record Resolution(@NotNull Integer version, Boolean useAsExample) {
 	}
 
 }

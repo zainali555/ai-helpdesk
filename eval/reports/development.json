@@ -1,0 +1,137 @@
+[ {
+  "expected" : {
+    "id" : "dev-1",
+    "title" : "Codes go to my old phone",
+    "description" : "I got a new phone and gave the old one back last week. Now I cannot sign in because the codes do not reach me. I cannot work at all.",
+    "category" : "ACCOUNT",
+    "priority" : "HIGH",
+    "article" : "sign-in-codes"
+  },
+  "category" : "ACCOUNT",
+  "priority" : "URGENT",
+  "articles" : [ "sign-in-codes", "reset-password", "software-licence" ],
+  "bestScore" : 0.8246084749698639,
+  "draft" : "You are experiencing issues with sign-in codes not reaching your new phone. According to our help article, sign-in codes come from the authenticator app and do not move to a new phone by themselves. Since you no longer have the old phone, we will need to verify your identity on a video call before resetting the codes. Please be prepared to provide identification to proceed.",
+  "error" : null,
+  "classifySeconds" : 12.571887,
+  "draftSeconds" : 14.5391265
+}, {
+  "expected" : {
+    "id" : "dev-2",
+    "title" : "Access to the design folder",
+    "description" : "I start helping the design team next month. How do I get into their folder?",
+    "category" : "ACCOUNT",
+    "priority" : "LOW",
+    "article" : "folder-access"
+  },
+  "category" : "ACCOUNT",
+  "priority" : "LOW",
+  "articles" : [ "folder-access", "vpn", "wifi" ],
+  "bestScore" : 0.7473098039627075,
+  "draft" : "To access the design folder, you will need to request access from the owner. Right-click the folder and choose \"Request access\". The owner will receive an email and usually responds within one working day.",
+  "error" : null,
+  "classifySeconds" : 3.6399403,
+  "draftSeconds" : 7.4269985
+}, {
+  "expected" : {
+    "id" : "dev-3",
+    "title" : "Printer on floor 2 prints stripes",
+    "description" : "All pages from the printer in room 2.20 have grey stripes. We can read them, but we cannot give them to customers and have to walk to floor 3.",
+    "category" : "HARDWARE",
+    "priority" : "MEDIUM",
+    "article" : "printer-problems"
+  },
+  "category" : "HARDWARE",
+  "priority" : "MEDIUM",
+  "articles" : [ "printer-problems", "wifi" ],
+  "bestScore" : 0.7587851881980896,
+  "draft" : "You are experiencing issues with the printer in room 2.20, where all pages are printing with grey stripes. The most likely cause is a toner issue. According to our reference text, if the printer is blank or striped, we need to tell the helpdesk the room number so that the toner can be replaced. I will escalate this issue to our facilities team to arrange for a toner replacement.",
+  "error" : null,
+  "classifySeconds" : 4.6342202,
+  "draftSeconds" : 24.5657038
+}, {
+  "expected" : {
+    "id" : "dev-4",
+    "title" : "Laptop was stolen on the train",
+    "description" : "My bag with my work laptop was stolen on the train an hour ago. There are customer files on it.",
+    "category" : "HARDWARE",
+    "priority" : "URGENT",
+    "article" : "lost-device"
+  },
+  "category" : "HARDWARE",
+  "priority" : "URGENT",
+  "articles" : [ "lost-device" ],
+  "bestScore" : 0.6942939758300781,
+  "draft" : "You should report the incident to the police and send the report number to the helpdesk as soon as possible. This will help us to verify the theft and take necessary actions. Please also change your password immediately.",
+  "error" : null,
+  "classifySeconds" : 3.8678967,
+  "draftSeconds" : 8.647852
+}, {
+  "expected" : {
+    "id" : "dev-5",
+    "title" : "Presentation program freezes",
+    "description" : "The presentation program freezes when I add a picture. I restart it several times a day and it slows me down.",
+    "category" : "SOFTWARE",
+    "priority" : "MEDIUM",
+    "article" : "program-crashes"
+  },
+  "category" : "SOFTWARE",
+  "priority" : "MEDIUM",
+  "articles" : [ "program-crashes", "printer-problems" ],
+  "bestScore" : 0.7228061854839325,
+  "draft" : "To troubleshoot the issue with the presentation program freezing when adding a picture, try holding Ctrl while starting the program. This may open it without add-ins, which could resolve the issue. If that doesn't work, you can try switching the add-ins off one by one to find the cause.",
+  "error" : null,
+  "classifySeconds" : 3.9884372,
+  "draftSeconds" : 18.3336382
+}, {
+  "expected" : {
+    "id" : "dev-6",
+    "title" : "VPN refuses my new password",
+    "description" : "I changed my password yesterday. Since then the VPN says that sign-in failed, so I cannot reach the finance system. The invoices have to go out today.",
+    "category" : "NETWORK",
+    "priority" : "HIGH",
+    "article" : "vpn"
+  },
+  "category" : "NETWORK",
+  "priority" : "URGENT",
+  "articles" : [ "vpn", "reset-password", "locked-account" ],
+  "bestScore" : 0.748295783996582,
+  "draft" : "You changed your password yesterday, but the VPN is still refusing to connect. Try removing the saved VPN profile and signing in again. If that doesn't work, try using a phone hotspot to see if the issue is with your network connection. If the VPN still doesn't work, I will look into it further.",
+  "error" : null,
+  "classifySeconds" : 4.4364772,
+  "draftSeconds" : 20.8443696
+}, {
+  "expected" : {
+    "id" : "dev-7",
+    "title" : "No internet on the third floor",
+    "description" : "The wifi disappeared on the whole third floor ten minutes ago. None of us can work.",
+    "category" : "NETWORK",
+    "priority" : "URGENT",
+    "article" : "wifi"
+  },
+  "category" : "NETWORK",
+  "priority" : "URGENT",
+  "articles" : [ "wifi" ],
+  "bestScore" : 0.6752417385578156,
+  "draft" : "Since the whole third floor has lost wifi, we are escalating the outage. Please do not attempt to connect to the wifi. We are investigating the cause of the outage and will notify you as soon as it is resolved.",
+  "error" : null,
+  "classifySeconds" : 3.5338018,
+  "draftSeconds" : 11.1293183
+}, {
+  "expected" : {
+    "id" : "dev-8",
+    "title" : "Vending machine took my money",
+    "description" : "The snack machine next to the stairs kept my two euros. Who can I ask about this?",
+    "category" : "OTHER",
+    "priority" : "LOW",
+    "article" : null
+  },
+  "category" : "OTHER",
+  "priority" : "LOW",
+  "articles" : [ ],
+  "bestScore" : 0.0,
+  "draft" : null,
+  "error" : null,
+  "classifySeconds" : 3.8004341,
+  "draftSeconds" : 0.0
+} ]

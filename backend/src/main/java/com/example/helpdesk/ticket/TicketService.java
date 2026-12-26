@@ -5,6 +5,7 @@ import java.util.function.Consumer;
 import com.example.helpdesk.auth.Role;
 import com.example.helpdesk.auth.User;
 import com.example.helpdesk.auth.UserRepository;
+import org.springframework.context.ApplicationEventPublisher;
 import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
@@ -18,15 +19,20 @@ class TicketService {
 
 	private final UserRepository users;
 
-	TicketService(TicketRepository tickets, UserRepository users) {
+	private final ApplicationEventPublisher events;
+
+	TicketService(TicketRepository tickets, UserRepository users, ApplicationEventPublisher events) {
 		this.tickets = tickets;
 		this.users = users;
+		this.events = events;
 	}
 
 	@Transactional
 	Long create(Long userId, String title, String description) {
 		User user = users.findById(userId).orElseThrow();
-		return tickets.save(new Ticket(user, title.strip(), description.strip())).getId();
+		Long id = tickets.save(new Ticket(user, title.strip(), description.strip())).getId();
+		events.publishEvent(new TicketCreated(id));
+		return id;
 	}
 
 	@Transactional
@@ -49,9 +55,9 @@ class TicketService {
 	}
 
 	@Transactional
-	void resolve(Long ticketId, int version, Long agentId) {
+	void resolve(Long ticketId, int version, Long agentId, boolean useAsExample) {
 		User agent = users.findById(agentId).orElseThrow();
-		change(ticketId, version, ticket -> ticket.resolve(agent));
+		change(ticketId, version, ticket -> ticket.resolve(agent, useAsExample));
 	}
 
 	private void change(Long ticketId, int version, Consumer<Ticket> change) {

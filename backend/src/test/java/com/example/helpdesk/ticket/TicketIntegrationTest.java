@@ -19,6 +19,7 @@ import java.util.concurrent.Future;
 
 import com.example.helpdesk.TestcontainersConfiguration;
 import com.jayway.jsonpath.JsonPath;
+import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -263,6 +264,12 @@ class TicketIntegrationTest {
 		int id = createTicket(UMA, "Printer broken");
 		triage(AMIR, id, "PLUMBING", "LOW", 0).andExpect(status().isBadRequest());
 		send(AMIR, get("/api/agent/tickets/{id}", id + 1000)).andExpect(status().isNotFound());
+	}
+
+	/** Other test classes share this database. */
+	@AfterEach
+	void removeUsers() {
+		jdbc.sql("TRUNCATE users CASCADE").update();
 	}
 
 	private int createTicket(String email, String title) throws Exception {
