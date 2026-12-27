@@ -1,0 +1,511 @@
+[ {
+  "expected" : {
+    "id" : "eval-1",
+    "title" : "Password link no longer works",
+    "description" : "I asked for a new password this morning, but when I opened the email after lunch the link had expired. I am still signed in on my laptop, so I can go on for now.",
+    "category" : "ACCOUNT",
+    "priority" : "MEDIUM",
+    "article" : "reset-password"
+  },
+  "category" : "ACCOUNT",
+  "priority" : "MEDIUM",
+  "articles" : [ "reset-password" ],
+  "bestScore" : 0.7807378619909286,
+  "draft" : "You had requested a new password link, but it expired after 30 minutes. This is expected behavior, as the link is only valid for 30 minutes. You can try requesting a new password link again, and it should be valid for the next 30 minutes.",
+  "error" : null,
+  "classifySeconds" : 16.5030947,
+  "draftSeconds" : 21.676403299
+}, {
+  "expected" : {
+    "id" : "eval-2",
+    "title" : "Too many wrong passwords",
+    "description" : "I mistyped my password a few times and now it says that my account is locked. I have to hand in a report before noon today.",
+    "category" : "ACCOUNT",
+    "priority" : "HIGH",
+    "article" : "locked-account"
+  },
+  "category" : "ACCOUNT",
+  "priority" : "URGENT",
+  "articles" : [ "locked-account" ],
+  "bestScore" : 0.7737563848495483,
+  "draft" : "You've entered your password incorrectly a few times, which has triggered the account lockout policy. The account will unlock automatically after 15 minutes, so wait for that time to pass before trying again. If the account remains locked, a device associated with an old password might be causing the issue. Please check your phone, mail app, or VPN profile to see if an old password is still in use.",
+  "error" : null,
+  "classifySeconds" : 6.6465523,
+  "draftSeconds" : 19.384216599
+}, {
+  "expected" : {
+    "id" : "eval-3",
+    "title" : "Getting a new phone next week",
+    "description" : "What do I have to do so that I can still approve my sign-ins on the new phone?",
+    "category" : "ACCOUNT",
+    "priority" : "LOW",
+    "article" : "sign-in-codes"
+  },
+  "category" : "OTHER",
+  "priority" : "LOW",
+  "articles" : [ "sign-in-codes" ],
+  "bestScore" : 0.7569443434476852,
+  "draft" : "You will need to set up sign-in codes on your new phone. Since sign-in codes come from the authenticator app and do not move to a new phone by themselves, you will need to scan the code from your old phone using the new phone's authenticator app. If you no longer have the old phone, you will need to verify your identity on a video call before resetting the codes.",
+  "error" : null,
+  "classifySeconds" : 3.2168365,
+  "draftSeconds" : 15.4272693
+}, {
+  "expected" : {
+    "id" : "eval-4",
+    "title" : "Marketing photos",
+    "description" : "My manager asked me to look after the marketing photos. Can I get into the folder where they are kept?",
+    "category" : "ACCOUNT",
+    "priority" : "LOW",
+    "article" : "folder-access"
+  },
+  "category" : "SOFTWARE",
+  "priority" : "LOW",
+  "articles" : [ ],
+  "bestScore" : 0.0,
+  "draft" : null,
+  "error" : null,
+  "classifySeconds" : 4.418489399,
+  "draftSeconds" : 0.0
+}, {
+  "expected" : {
+    "id" : "eval-5",
+    "title" : "I think I fell for a fake email",
+    "description" : "I opened an attachment from a supplier I do not know and typed my password into the window that came up.",
+    "category" : "ACCOUNT",
+    "priority" : "URGENT",
+    "article" : "report-phishing"
+  },
+  "category" : "NETWORK",
+  "priority" : "URGENT",
+  "articles" : [ "report-phishing" ],
+  "bestScore" : 0.7212677299976349,
+  "draft" : "You should change your password immediately. According to our help article, if you've already clicked a link or entered your password on a suspicious email, you should change your password right away and call the security team on extension 555.",
+  "error" : null,
+  "classifySeconds" : 5.4771006,
+  "draftSeconds" : 13.2634301
+}, {
+  "expected" : {
+    "id" : "eval-6",
+    "title" : "Somebody used my account",
+    "description" : "My password was on a note on my desk. Yesterday somebody signed in as me while I was at lunch.",
+    "category" : "ACCOUNT",
+    "priority" : "URGENT",
+    "article" : "reset-password"
+  },
+  "category" : "ACCOUNT",
+  "priority" : "LOW",
+  "articles" : [ "reset-password" ],
+  "bestScore" : 0.6917656064033508,
+  "draft" : "You should change your password immediately. According to our help article, you can do this by choosing \"Forgot password\" on the sign-in page and entering your work email address. The link we send works for 30 minutes. Please pick a password of at least 14 characters that you have not used before.",
+  "error" : null,
+  "classifySeconds" : 3.602285,
+  "draftSeconds" : 20.853146201
+}, {
+  "expected" : {
+    "id" : "eval-7",
+    "title" : "Locked out several times a day",
+    "description" : "Since I changed my password on Monday, my account gets locked two or three times a day. A quarter of an hour later it works again.",
+    "category" : "ACCOUNT",
+    "priority" : "MEDIUM",
+    "article" : "locked-account"
+  },
+  "category" : "ACCOUNT",
+  "priority" : "MEDIUM",
+  "articles" : [ "locked-account" ],
+  "bestScore" : 0.8053324967622757,
+  "draft" : "You've changed your password on Monday, which is why your account is locking multiple times a day. The account locks after five wrong passwords, and it unlocks after 15 minutes. Since you're getting locked out multiple times a day, it's likely that the issue is still related to the old password. Try waiting 15 minutes before trying to log in again, and see if the issue persists.",
+  "error" : null,
+  "classifySeconds" : 7.6196732,
+  "draftSeconds" : 17.501844301
+}, {
+  "expected" : {
+    "id" : "eval-8",
+    "title" : "Laptop does not react",
+    "description" : "Nothing happens when I press the power button, not even with the charger connected. I have no other computer to work on.",
+    "category" : "HARDWARE",
+    "priority" : "HIGH",
+    "article" : "laptop-power"
+  },
+  "category" : "HARDWARE",
+  "priority" : "URGENT",
+  "articles" : [ "laptop-power", "external-screen" ],
+  "bestScore" : 0.7941792756319046,
+  "draft" : "You have tried unplugging the charger and holding the power button for 20 seconds, but the laptop still doesn't react. Since you have no other computer to work on, we are escalating the outage. We will send a technician to your location to assist you further.",
+  "error" : null,
+  "classifySeconds" : 5.2439085,
+  "draftSeconds" : 23.994871399
+}, {
+  "expected" : {
+    "id" : "eval-9",
+    "title" : "Battery is empty after an hour",
+    "description" : "My laptop only lasts an hour without the charger. At my desk it is fine.",
+    "category" : "HARDWARE",
+    "priority" : "MEDIUM",
+    "article" : null
+  },
+  "category" : "HARDWARE",
+  "priority" : "MEDIUM",
+  "articles" : [ "laptop-power" ],
+  "bestScore" : 0.7956924736499786,
+  "draft" : "You have tried unplugging the charger and plugging it back in, which is the first step in the Help article for a laptop that won't charge. Since your laptop is fine at your desk, it's possible that the issue is related to the battery itself. You can try to calibrate the battery by letting it drain to 0% and then charging it to 100%. If the battery still drains quickly, you may need to bring it to the IT desk for further assistance.",
+  "error" : null,
+  "classifySeconds" : 4.2352146,
+  "draftSeconds" : 18.8505444
+}, {
+  "expected" : {
+    "id" : "eval-10",
+    "title" : "Big screen not found after moving desks",
+    "description" : "My laptop does not see the big screen when I connect it through the dock at my new desk. I am using the small screen for now.",
+    "category" : "HARDWARE",
+    "priority" : "MEDIUM",
+    "article" : "external-screen"
+  },
+  "category" : "HARDWARE",
+  "priority" : "MEDIUM",
+  "articles" : [ "external-screen" ],
+  "bestScore" : 0.7580460906028748,
+  "draft" : "You are experiencing issues with your big screen not being detected after connecting it through the dock at your new desk. First, try unplugging the dock for 30 seconds and connecting it again, then press Windows+P and choose \"Extend\". If the screen works when connected directly to the laptop, the dock is faulty and the IT desk will replace it. If this doesn't work, we will look into it further.",
+  "error" : null,
+  "classifySeconds" : 3.871474699,
+  "draftSeconds" : 18.3570918
+}, {
+  "expected" : {
+    "id" : "eval-11",
+    "title" : "Paper jam in 3.07",
+    "description" : "A sheet is stuck in the printer in room 3.07 and I cannot get it out. I am printing on another floor for now.",
+    "category" : "HARDWARE",
+    "priority" : "MEDIUM",
+    "article" : "printer-problems"
+  },
+  "category" : "HARDWARE",
+  "priority" : "MEDIUM",
+  "articles" : [ "printer-problems" ],
+  "bestScore" : 0.7366944849491119,
+  "draft" : "To resolve the paper jam in room 3.07, try opening only the front cover of the printer. This should allow you to access the jammed sheet. If the jam persists, you may need to contact the helpdesk to request assistance with removing the jam.",
+  "error" : null,
+  "classifySeconds" : 3.993220399,
+  "draftSeconds" : 11.3073725
+}, {
+  "expected" : {
+    "id" : "eval-12",
+    "title" : "Left my work phone in a taxi",
+    "description" : "I forgot my work phone in a taxi last night, and the taxi company has not found it.",
+    "category" : "HARDWARE",
+    "priority" : "URGENT",
+    "article" : "lost-device"
+  },
+  "category" : "OTHER",
+  "priority" : "LOW",
+  "articles" : [ "lost-device" ],
+  "bestScore" : 0.6728172302246094,
+  "draft" : "You should call the security team on extension 555 as soon as possible to report the lost phone. They will lock the device and erase it remotely. Then, change your password.",
+  "error" : null,
+  "classifySeconds" : 4.0184408,
+  "draftSeconds" : 8.1333759
+}, {
+  "expected" : {
+    "id" : "eval-13",
+    "title" : "Headset",
+    "description" : "Could I have a headset? I will be calling more customers from next month.",
+    "category" : "HARDWARE",
+    "priority" : "LOW",
+    "article" : null
+  },
+  "category" : "HARDWARE",
+  "priority" : "LOW",
+  "articles" : [ ],
+  "bestScore" : 0.0,
+  "draft" : null,
+  "error" : null,
+  "classifySeconds" : 3.741254,
+  "draftSeconds" : 0.0
+}, {
+  "expected" : {
+    "id" : "eval-14",
+    "title" : "Barcode scanners stopped",
+    "description" : "All barcode scanners in the warehouse stopped at the same moment. The whole shift is standing still.",
+    "category" : "HARDWARE",
+    "priority" : "URGENT",
+    "article" : null
+  },
+  "category" : "HARDWARE",
+  "priority" : "URGENT",
+  "articles" : [ ],
+  "bestScore" : 0.0,
+  "draft" : "We are escalating the outage of all barcode scanners in the warehouse. This is a widespread issue affecting multiple devices, so we will focus on resolving the problem at the system level. \n\nPlease note that you will not be able to use your barcode scanner until the issue is resolved. We will investigate the cause of the outage and provide an update as soon as possible.",
+  "error" : null,
+  "classifySeconds" : 3.531992799,
+  "draftSeconds" : 11.4573201
+}, {
+  "expected" : {
+    "id" : "eval-15",
+    "title" : "Editing PDF files",
+    "description" : "Is there a program for editing PDF files that I can install myself?",
+    "category" : "SOFTWARE",
+    "priority" : "LOW",
+    "article" : "install-software"
+  },
+  "category" : "SOFTWARE",
+  "priority" : "LOW",
+  "articles" : [ ],
+  "bestScore" : 0.0,
+  "draft" : null,
+  "error" : null,
+  "classifySeconds" : 2.8647031,
+  "draftSeconds" : 0.0
+}, {
+  "expected" : {
+    "id" : "eval-16",
+    "title" : "Photo program will not let me in",
+    "description" : "The photo program says that my licence has expired and then closes. The brochure has to go to the printing company today.",
+    "category" : "SOFTWARE",
+    "priority" : "HIGH",
+    "article" : "software-licence"
+  },
+  "category" : "SOFTWARE",
+  "priority" : "MEDIUM",
+  "articles" : [ "software-licence" ],
+  "bestScore" : 0.7719418555498123,
+  "draft" : "You need to sign out of the photo program and sign in again with your work email address. This should resolve the issue. If the message persists, please let us know which program it is.",
+  "error" : null,
+  "classifySeconds" : 2.8726158,
+  "draftSeconds" : 8.8842307
+}, {
+  "expected" : {
+    "id" : "eval-17",
+    "title" : "Spreadsheet hangs when sorting",
+    "description" : "The spreadsheet program stops responding when I sort a long list. After a restart I can go on.",
+    "category" : "SOFTWARE",
+    "priority" : "MEDIUM",
+    "article" : "program-crashes"
+  },
+  "category" : "SOFTWARE",
+  "priority" : "MEDIUM",
+  "articles" : [ "program-crashes" ],
+  "bestScore" : 0.7522512376308441,
+  "draft" : "You can try holding Ctrl while starting the spreadsheet program to open it without add-ins. This may help you load the report without the chart add-in causing issues. If that doesn't work, you can try switching the add-ins off one by one to find the cause of the problem.",
+  "error" : null,
+  "classifySeconds" : 3.130617701,
+  "draftSeconds" : 13.879486099
+}, {
+  "expected" : {
+    "id" : "eval-18",
+    "title" : "Accounting program does not start for anyone",
+    "description" : "Since the update last night nobody in our team can open the accounting program. We cannot book anything.",
+    "category" : "SOFTWARE",
+    "priority" : "URGENT",
+    "article" : null
+  },
+  "category" : "ACCOUNT",
+  "priority" : "URGENT",
+  "articles" : [ ],
+  "bestScore" : 0.0,
+  "draft" : null,
+  "error" : null,
+  "classifySeconds" : 4.717680701,
+  "draftSeconds" : 0.0
+}, {
+  "expected" : {
+    "id" : "eval-19",
+    "title" : "Menus in French",
+    "description" : "How can I switch the menus of the text program to French? That would be easier for me.",
+    "category" : "SOFTWARE",
+    "priority" : "LOW",
+    "article" : null
+  },
+  "category" : "SOFTWARE",
+  "priority" : "LOW",
+  "articles" : [ ],
+  "bestScore" : 0.0,
+  "draft" : null,
+  "error" : null,
+  "classifySeconds" : 2.951118,
+  "draftSeconds" : 0.0
+}, {
+  "expected" : {
+    "id" : "eval-20",
+    "title" : "Cannot send email",
+    "description" : "It says that my mailbox is full and my emails do not go out. I promised two customers a quote for today.",
+    "category" : "SOFTWARE",
+    "priority" : "HIGH",
+    "article" : "mailbox-full"
+  },
+  "category" : "SOFTWARE",
+  "priority" : "HIGH",
+  "articles" : [ "mailbox-full" ],
+  "bestScore" : 0.7659629583358765,
+  "draft" : "To resolve the issue, try emptying the Deleted Items folder first, then sort by size and delete large attachments that you have saved elsewhere. This may help free up space in your mailbox. If you have email older than two years that you can move to the online archive, do so. This can take an hour before email arrives again.",
+  "error" : null,
+  "classifySeconds" : 3.147180499,
+  "draftSeconds" : 11.1420036
+}, {
+  "expected" : {
+    "id" : "eval-21",
+    "title" : "Tidying up old email",
+    "description" : "I would like to move email from a few years ago out of my inbox. What is the best way to do that?",
+    "category" : "SOFTWARE",
+    "priority" : "LOW",
+    "article" : "mailbox-full"
+  },
+  "category" : "SOFTWARE",
+  "priority" : "LOW",
+  "articles" : [ "mailbox-full" ],
+  "bestScore" : 0.7429626882076263,
+  "draft" : "You can use the \"Online archive\" option to move email older than two years. This will move the email to a separate archive folder, allowing you to free up space in your inbox. Please go to your inbox, select the email you want to archive, and choose \"Online archive\". This process can take an hour before the email is actually moved.",
+  "error" : null,
+  "classifySeconds" : 3.8497502,
+  "draftSeconds" : 10.6968517
+}, {
+  "expected" : {
+    "id" : "eval-22",
+    "title" : "VPN does not connect at home",
+    "description" : "I am working from home. The VPN never gets past \"Connecting\", and I need a contract from the shared drive for a meeting this afternoon.",
+    "category" : "NETWORK",
+    "priority" : "HIGH",
+    "article" : "vpn"
+  },
+  "category" : "NETWORK",
+  "priority" : "MEDIUM",
+  "articles" : [ "vpn" ],
+  "bestScore" : 0.8040897399187088,
+  "draft" : "You are experiencing issues connecting to the VPN at home. The most likely cause is that the hotel network is blocking VPN, as seen in a previous issue. Try using your phone as a hotspot to connect to the VPN. This should normally work right away.",
+  "error" : null,
+  "classifySeconds" : 3.211368601,
+  "draftSeconds" : 12.8355756
+}, {
+  "expected" : {
+    "id" : "eval-23",
+    "title" : "VPN on a business trip",
+    "description" : "I am travelling next week and only want to read my email. Do I need the VPN for that?",
+    "category" : "NETWORK",
+    "priority" : "LOW",
+    "article" : "vpn"
+  },
+  "category" : "NETWORK",
+  "priority" : "LOW",
+  "articles" : [ "vpn" ],
+  "bestScore" : 0.7715984582901001,
+  "draft" : "You don't need the VPN to access your email. According to our help article, you only need the VPN for shared drives and the finance system. Since you only want to read your email, you can access it without the VPN.",
+  "error" : null,
+  "classifySeconds" : 4.6235332,
+  "draftSeconds" : 8.862987499
+}, {
+  "expected" : {
+    "id" : "eval-24",
+    "title" : "Wifi drops in meeting room 4.11",
+    "description" : "The wifi in room 4.11 drops every few minutes. With a cable it works.",
+    "category" : "NETWORK",
+    "priority" : "MEDIUM",
+    "article" : "wifi"
+  },
+  "category" : "NETWORK",
+  "priority" : "MEDIUM",
+  "articles" : [ "wifi" ],
+  "bestScore" : 0.7205154299736023,
+  "draft" : "Since the wifi drops every few minutes in room 4.11, try using a cable to connect to the network. If the issue persists, we will escalate the outage to investigate further.",
+  "error" : null,
+  "classifySeconds" : 7.1134563,
+  "draftSeconds" : 17.4638149
+}, {
+  "expected" : {
+    "id" : "eval-25",
+    "title" : "Whole office without wifi",
+    "description" : "The wifi has been down in our whole branch office since eight. We had to send people home.",
+    "category" : "NETWORK",
+    "priority" : "URGENT",
+    "article" : "wifi"
+  },
+  "category" : "NETWORK",
+  "priority" : "URGENT",
+  "articles" : [ "wifi" ],
+  "bestScore" : 0.7574392259120941,
+  "draft" : "Since the whole office is without wifi, we are escalating the outage. Please do not attempt to connect to any network. We will investigate the cause of the outage and notify you as soon as it is resolved.",
+  "error" : null,
+  "classifySeconds" : 5.7301125,
+  "draftSeconds" : 18.3232278
+}, {
+  "expected" : {
+    "id" : "eval-26",
+    "title" : "Internet for a visitor",
+    "description" : "A customer is visiting us on Thursday and needs internet for a presentation. Which network can they use?",
+    "category" : "NETWORK",
+    "priority" : "LOW",
+    "article" : "wifi"
+  },
+  "category" : "NETWORK",
+  "priority" : "MEDIUM",
+  "articles" : [ "wifi" ],
+  "bestScore" : 0.6936072707176208,
+  "draft" : "You can use the \"Office-Guest\" network, but it does not reach internal systems. This network is intended for visitors like yourself.",
+  "error" : null,
+  "classifySeconds" : 6.6517191,
+  "draftSeconds" : 7.0238334
+}, {
+  "expected" : {
+    "id" : "eval-27",
+    "title" : "Flickering light",
+    "description" : "The ceiling light above my desk flickers all day. I can work, but it gives me a headache.",
+    "category" : "OTHER",
+    "priority" : "MEDIUM",
+    "article" : null
+  },
+  "category" : "OTHER",
+  "priority" : "LOW",
+  "articles" : [ ],
+  "bestScore" : 0.0,
+  "draft" : "The issue with the ceiling light above your desk is not related to the docking station, as it's a separate device. The reference text for the earlier ticket about the flickering monitor does not apply to this situation. I will look into the cause of the flickering ceiling light and provide a solution.",
+  "error" : null,
+  "classifySeconds" : 3.681014199,
+  "draftSeconds" : 13.3524353
+}, {
+  "expected" : {
+    "id" : "eval-28",
+    "title" : "Dishwasher",
+    "description" : "Who empties the dishwasher on the fourth floor? It has been full since Friday.",
+    "category" : "OTHER",
+    "priority" : "LOW",
+    "article" : null
+  },
+  "category" : "OTHER",
+  "priority" : "LOW",
+  "articles" : [ ],
+  "bestScore" : 0.0,
+  "draft" : null,
+  "error" : null,
+  "classifySeconds" : 3.6955066,
+  "draftSeconds" : 0.0
+}, {
+  "expected" : {
+    "id" : "eval-29",
+    "title" : "Water from the ceiling",
+    "description" : "Water is dripping from the ceiling onto our desks. Six of us had to stop working and leave the room.",
+    "category" : "OTHER",
+    "priority" : "URGENT",
+    "article" : null
+  },
+  "category" : "OTHER",
+  "priority" : "URGENT",
+  "articles" : [ ],
+  "bestScore" : 0.0,
+  "draft" : null,
+  "error" : null,
+  "classifySeconds" : 5.0085639,
+  "draftSeconds" : 0.0
+}, {
+  "expected" : {
+    "id" : "eval-30",
+    "title" : "Place for my bike",
+    "description" : "Is there somewhere at the office where I can lock my bike?",
+    "category" : "OTHER",
+    "priority" : "LOW",
+    "article" : null
+  },
+  "category" : "OTHER",
+  "priority" : "LOW",
+  "articles" : [ ],
+  "bestScore" : 0.0,
+  "draft" : null,
+  "error" : null,
+  "classifySeconds" : 8.129632,
+  "draftSeconds" : 0.0
+} ]
