@@ -4,6 +4,7 @@ import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.assertThatThrownBy;
 import static org.hamcrest.Matchers.contains;
 import static org.hamcrest.Matchers.empty;
+import static org.hamcrest.Matchers.hasItem;
 import static org.hamcrest.Matchers.nullValue;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.get;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.post;
@@ -11,15 +12,20 @@ import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.status;
 
 import com.example.helpdesk.knowledge.KnowledgeIndexer;
+import com.jayway.jsonpath.JsonPath;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.http.MediaType;
 import org.springframework.test.context.DynamicPropertyRegistry;
 import org.springframework.test.context.DynamicPropertySource;
 import org.springframework.test.context.TestPropertySource;
+import org.springframework.test.web.servlet.ResultActions;
+import tools.jackson.databind.json.JsonMapper;
 
 /** Runs the background work step by step, through the real Ollama client. */
-@TestPropertySource(properties = { "helpdesk.ai.enabled=true", "helpdesk.ai.similarity-threshold=0.3",
+@TestPropertySource(properties = { "helpdesk.ai.enabled=true", "helpdesk.ai.article-threshold=0.3",
+		"helpdesk.ai.ticket-threshold=0.6",
 		"spring.ai.model.chat=ollama", "spring.ai.model.embedding=ollama", "spring.ai.vectorstore.type=pgvector",
 		"spring.http.clients.read-timeout=1s" })
 class AiSuggestionTest extends AiTestSupport {
@@ -58,7 +64,9 @@ class AiSuggestionTest extends AiTestSupport {
 			.andExpect(jsonPath("$.suggestion.priority").value("HIGH"))
 			.andExpect(jsonPath("$.suggestion.draft").value("Please add paper to the printer."))
 			.andExpect(jsonPath("$.suggestion.model").value("llama3.2"))
-			.andExpect(jsonPath("$.suggestion.sources[*].title", contains("Printer paper")));
+			.andExpect(jsonPath("$.suggestion.sources[*].title", contains("Printer paper")))
+			.andExpect(jsonPath("$.suggestion.sources[*].content",
+					contains("Add paper when the printer shows an empty tray.")));
 		assertThat(worker.processNext()).isFalse();
 	}
 
@@ -73,6 +81,54 @@ class AiSuggestionTest extends AiTestSupport {
 			.andExpect(jsonPath("$.status").value("OPEN"));
 		send(USER, get("/api/tickets/{id}", id)).andExpect(jsonPath("$.messages", empty()));
 		assertThat(jdbc.sql("SELECT count(*) FROM ticket_messages").query(Integer.class).single()).isZero();
+	}
+
+	@Test
+	void theServerRecordsWhetherTheDraftWasSentUnchangedOrEdited() throws Exception {
+		indexer.indexPending();
+		int unchanged = createTicketWithSuggestion();
+		reply(unchanged, " Please add paper to the printer.\n", suggestionId(unchanged)).andExpect(status().isOk());
+		suggestion(unchanged).andExpect(jsonPath("$.suggestion.draftUse").value("SENT_UNCHANGED"));
+
+		int edited = createTicketWithSuggestion();
+		reply(edited, "Please add paper. It is in room 1.05.", suggestionId(edited)).andExpect(status().isOk());
+		suggestion(edited).andExpect(jsonPath("$.suggestion.draftUse").value("SENT_EDITED"));
+		send(USER, get("/api/tickets/{id}", edited))
+			.andExpect(jsonPath("$.messages[*].body", contains("Please add paper. It is in room 1.05.")));
+
+		int ownWords = createTicketWithSuggestion();
+		reply(ownWords, "I will come by.", null).andExpect(status().isOk());
+		suggestion(ownWords).andExpect(jsonPath("$.suggestion.draftUse").value(nullValue()));
+	}
+
+	@Test
+	void aReplyCannotNameADraftOfAnotherTicket() throws Exception {
+		indexer.indexPending();
+		int other = createTicketWithSuggestion();
+		int id = createTicketWithSuggestion();
+
+		reply(id, "Please add paper to the printer.", suggestionId(other)).andExpect(status().isBadRequest());
+
+		send(USER, get("/api/tickets/{id}", id)).andExpect(jsonPath("$.messages", empty()));
+		suggestion(other).andExpect(jsonPath("$.suggestion.draftUse").value(nullValue()));
+	}
+
+	private int createTicketWithSuggestion() throws Exception {
+		int id = createTicket("Printer paper", "The printer shows an empty tray.");
+		worker.processNext();
+		return id;
+	}
+
+	private Integer suggestionId(int ticketId) throws Exception {
+		return JsonPath.read(suggestion(ticketId).andReturn().getResponse().getContentAsString(), "$.suggestion.id");
+	}
+
+	private ResultActions reply(int ticketId, String body, Integer suggestionId) throws Exception {
+		return send(AGENT, post("/api/agent/tickets/{id}/replies", ticketId).contentType(MediaType.APPLICATION_JSON)
+			.content(new JsonMapper().writeValueAsString(new Reply(0, body, suggestionId))));
+	}
+
+	record Reply(int version, String body, Integer suggestionId) {
 	}
 
 	@Test
@@ -104,6 +160,38 @@ class AiSuggestionTest extends AiTestSupport {
 
 		suggestion(id).andExpect(jsonPath("$.suggestion.sources[*].sourceType", contains("TICKET")))
 			.andExpect(jsonPath("$.suggestion.sources[*].sourceId", contains(chosen)));
+	}
+
+	@Test
+	void anEarlierTicketMustBeMoreSimilarThanAnArticle() throws Exception {
+		addArticle("scanner", "Scanner glass", "Stripes mean dirty glass.");
+		resolveTicket("Scanner glass dirty", "Stripes on every scanned page", "Clean the glass.", true);
+		jdbc.sql("DELETE FROM ai_suggestions").update();
+		indexer.indexPending();
+
+		// The earlier ticket is similar enough for an article, but not for a ticket.
+		int id = createTicket("Scanner glass", "Stripes after cleaning");
+		worker.processNext();
+		suggestion(id).andExpect(jsonPath("$.suggestion.sources[*].sourceType", contains("ARTICLE")));
+
+		int similar = createTicket("Scanner glass", "Stripes on every scanned page");
+		worker.processNext();
+		suggestion(similar).andExpect(jsonPath("$.suggestion.sources[*].sourceType", hasItem("TICKET")));
+	}
+
+	@Test
+	void aMuchWeakerMatchIsLeftOut() throws Exception {
+		addArticle("scanner", "Printer scanner", "The printer shows a blinking lamp while scanning.");
+		indexer.indexPending();
+		int id = createTicket("Printer paper", "The printer shows an empty tray.");
+		worker.processNext();
+		suggestion(id).andExpect(jsonPath("$.suggestion.sources[*].title", contains("Printer paper")));
+
+		// Without a better match, the same article is close enough to be used.
+		jdbc.sql("DELETE FROM vector_store WHERE metadata->>'slug' = 'printer-paper'").update();
+		int second = createTicket("Printer paper", "The printer shows an empty tray.");
+		worker.processNext();
+		suggestion(second).andExpect(jsonPath("$.suggestion.sources[*].title", contains("Printer scanner")));
 	}
 
 	@Test

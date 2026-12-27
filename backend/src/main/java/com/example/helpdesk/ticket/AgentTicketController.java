@@ -82,7 +82,7 @@ class AgentTicketController {
 
 	@PostMapping("/{id}/replies")
 	Detail reply(@AuthenticationPrincipal LoggedInUser agent, @PathVariable Long id, @Valid @RequestBody Reply reply) {
-		service.reply(id, reply.version(), agent.getId(), reply.body());
+		service.reply(id, reply.version(), agent.getId(), reply.body(), reply.suggestionId());
 		return detail(id);
 	}
 
@@ -122,7 +122,8 @@ class AgentTicketController {
 	record Triage(@NotNull Integer version, Category category, Priority priority) {
 	}
 
-	record Reply(@NotNull Integer version, @NotBlank @Size(max = 10000) String body) {
+	/** @param suggestionId the AI suggestion whose draft the agent started from, if any */
+	record Reply(@NotNull Integer version, @NotBlank @Size(max = 10000) String body, Long suggestionId) {
 	}
 
 	/** @param useAsExample whether the AI may use this ticket for others; no if left out */

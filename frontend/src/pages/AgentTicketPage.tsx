@@ -2,6 +2,7 @@ import { type FormEvent, useCallback, useEffect, useState } from 'react'
 import { Link, useParams } from 'react-router'
 import type { User } from '../api/auth'
 import { ApiError, errorMessage } from '../api/client'
+import { getSuggestion, requestSuggestion, type Suggestion } from '../api/suggestions'
 import {
   type Agent,
   type AgentTicket,
@@ -20,6 +21,7 @@ import { usePolled } from '../api/usePolled'
 import Badge from '../components/Badge'
 import Conversation from '../components/Conversation'
 import { dateTime, label } from '../components/labels'
+import SuggestionPanel from '../components/SuggestionPanel'
 
 /** Mirrors the server's rules, so the agent can see what is missing before trying. */
 function stepsBeforeResolving(ticket: AgentTicket, user: User): string[] {
@@ -35,11 +37,15 @@ function stepsBeforeResolving(ticket: AgentTicket, user: User): string[] {
 export default function AgentTicketPage({ user }: { user: User }) {
   const id = useParams().id!
   const { data: ticket, error: loadError, refresh, replace } = usePolled(useCallback(() => getAgentTicket(id), [id]))
+  const ai = usePolled(useCallback(() => getSuggestion(id), [id]))
   const [agents, setAgents] = useState<Agent[]>([])
   const [reply, setReply] = useState('')
   // The ticket version the agent had in front of them when they started typing. The page keeps
   // refreshing, so sending the latest version would hide changes the agent may not have noticed.
   const [replyVersion, setReplyVersion] = useState(0)
+  // Set while the reply is based on an AI draft, so the server can record how it was used.
+  const [draftFrom, setDraftFrom] = useState<number>()
+  const [useAsExample, setUseAsExample] = useState(false)
   const [error, setError] = useState('')
   const [busy, setBusy] = useState(false)
 
@@ -74,7 +80,11 @@ export default function AgentTicketPage({ user }: { user: User }) {
 
   async function handleReply(event: FormEvent) {
     event.preventDefault()
-    if (ticket && (await save(replyVersion, replyToTicket(ticket.id, replyVersion, reply)))) setReply('')
+    if (ticket && (await save(replyVersion, replyToTicket(ticket.id, replyVersion, reply, draftFrom)))) {
+      setReply('')
+      setDraftFrom(undefined)
+      if (draftFrom) void ai.refresh()
+    }
   }
 
   function handleTriage(category: Category | null, priority: Priority | null) {
@@ -83,13 +93,33 @@ export default function AgentTicketPage({ user }: { user: User }) {
 
   function handleReplyChange(text: string) {
     if (ticket && reply === '') setReplyVersion(ticket.version)
+    if (text === '') setDraftFrom(undefined)
     setReply(text)
+  }
+
+  /** Only fills in the reply box. Nothing is sent until the agent presses "Send reply". */
+  function handleUseDraft({ id: suggestionId, draft }: Suggestion) {
+    handleReplyChange(draft!)
+    setDraftFrom(suggestionId)
+  }
+
+  async function handleRequestSuggestion() {
+    setBusy(true)
+    setError('')
+    try {
+      ai.replace(await requestSuggestion(id))
+    } catch (cause) {
+      setError(errorMessage(cause))
+    } finally {
+      setBusy(false)
+    }
   }
 
   if (!ticket) return loadError ? <p role="alert">{loadError}</p> : <p>Loading…</p>
 
   const resolved = ticket.status === 'RESOLVED'
   const locked = busy || resolved
+  const suggestion = ai.data?.suggestion ?? null
   const missing = stepsBeforeResolving(ticket, user)
   // Keeps the current assignee visible even if the list of agents could not be loaded.
   const assignable =
@@ -161,6 +191,20 @@ export default function AgentTicketPage({ user }: { user: User }) {
       {(error || loadError) && <p role="alert">{error || loadError}</p>}
       <Conversation description={ticket.description} messages={ticket.messages} />
 
+      {ai.error && <p className="muted">The AI suggestion could not be loaded. You can still reply yourself.</p>}
+      {ai.data?.enabled && (
+        <SuggestionPanel
+          suggestion={suggestion}
+          triage={ticket}
+          resolved={resolved}
+          busy={busy}
+          replyStarted={reply !== ''}
+          onRequest={handleRequestSuggestion}
+          onAcceptTriage={() => suggestion && handleTriage(suggestion.category, suggestion.priority)}
+          onUseDraft={() => suggestion && handleUseDraft(suggestion)}
+        />
+      )}
+
       {!resolved && (
         <form onSubmit={handleReply}>
           <label>
@@ -173,6 +217,17 @@ export default function AgentTicketPage({ user }: { user: User }) {
               onChange={(e) => handleReplyChange(e.target.value)}
             />
           </label>
+          {draftFrom && (
+            <p className="muted">
+              Based on the AI draft. Compare it with the sources and remove promises nobody has made.
+            </p>
+          )}
+          {ai.data?.enabled && (
+            <label className="checkbox">
+              <input type="checkbox" checked={useAsExample} onChange={(e) => setUseAsExample(e.target.checked)} />
+              When resolving, let the AI use this ticket as an example. Not if it contains personal details.
+            </label>
+          )}
           <div className="actions">
             <button className="primary" disabled={busy}>
               Send reply
@@ -180,7 +235,7 @@ export default function AgentTicketPage({ user }: { user: User }) {
             <button
               type="button"
               disabled={busy || missing.length > 0}
-              onClick={() => save(ticket.version, resolveTicket(ticket))}
+              onClick={() => save(ticket.version, resolveTicket(ticket, useAsExample))}
             >
               Resolve ticket
             </button>

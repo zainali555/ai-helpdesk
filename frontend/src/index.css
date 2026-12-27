@@ -75,3 +75,19 @@ td:first-child { overflow-wrap: anywhere; }
 .badge-in_progress, .badge-high { background: #fdebc8; }
 .badge-resolved { background: #d6f0dc; }
 .badge-urgent { background: #f9d7d5; }
+
+.suggestion { margin: 1rem 0; border-left: 4px solid var(--accent); display: grid; gap: 1rem; }
+.suggestion h2 { font-size: 1.15rem; margin: 0; }
+.suggestion h3 { font-size: 1rem; margin: 0 0 0.5rem; }
+.suggestion h4 { font-size: 0.95rem; margin: 0; overflow-wrap: anywhere; }
+.suggestion p { margin: 0; }
+.suggestion .heading { margin: 0; }
+.suggestion .actions { align-items: center; flex-wrap: wrap; }
+.compare { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(20rem, 100%), 1fr)); gap: 1.5rem; }
+.compare > div { display: grid; gap: 0.75rem; align-content: start; justify-items: start; }
+.draft { border: 1px dashed var(--muted); border-radius: 6px; padding: 0.75rem; }
+.sources { list-style: none; padding: 0; margin: 0; display: grid; gap: 0.75rem; }
+.sources .message { font-size: 0.95rem; }
+.reminder { background: #fdebc8; border-radius: 6px; padding: 0.75rem; }
+.reminder ul { margin: 0.25rem 0 0; padding-left: 1.25rem; }
+.checkbox { display: flex; align-items: center; gap: 0.5rem; font-weight: 400; }

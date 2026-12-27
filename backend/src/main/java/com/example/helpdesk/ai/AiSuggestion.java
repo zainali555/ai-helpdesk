@@ -33,8 +33,15 @@ class AiSuggestion {
 
 	}
 
+	enum DraftUse {
+
+		SENT_UNCHANGED, SENT_EDITED
+
+	}
+
 	@Embeddable
-	record UsedSource(@Enumerated(EnumType.STRING) Source.Type sourceType, Long sourceId, String title, double score) {
+	record UsedSource(@Enumerated(EnumType.STRING) Source.Type sourceType, Long sourceId, String title, String content,
+			double score) {
 	}
 
 	@Id
@@ -53,6 +60,9 @@ class AiSuggestion {
 	private Priority priority;
 
 	private String draft;
+
+	@Enumerated(EnumType.STRING)
+	private DraftUse draftUse;
 
 	private String model;
 
@@ -82,8 +92,15 @@ class AiSuggestion {
 		model = classification.model();
 		this.draft = draft;
 		used.forEach(source -> sources
-			.add(new UsedSource(source.type(), source.id(), source.title(), source.score())));
+			.add(new UsedSource(source.type(), source.id(), source.title(), source.text(), source.score())));
 		completedAt = Instant.now();
+	}
+
+	/** Only the first reply counts, because later ones cannot be sent from this draft again. */
+	void draftSent(String reply) {
+		if (draftUse == null) {
+			draftUse = reply.equals(draft) ? DraftUse.SENT_UNCHANGED : DraftUse.SENT_EDITED;
+		}
 	}
 
 	void fail(String error) {
@@ -114,6 +131,10 @@ class AiSuggestion {
 
 	String getDraft() {
 		return draft;
+	}
+
+	DraftUse getDraftUse() {
+		return draftUse;
 	}
 
 	String getModel() {

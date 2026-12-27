@@ -62,5 +62,109 @@
     "category": "OTHER",
     "priority": "LOW",
     "article": null
+  },
+  {
+    "id": "dev-9",
+    "title": "Office chair is broken",
+    "description": "The height lever on my chair no longer works and the seat keeps sinking.",
+    "category": "OTHER",
+    "priority": "MEDIUM",
+    "article": null
+  },
+  {
+    "id": "dev-10",
+    "title": "My seat will not stay up",
+    "description": "My office chair slowly drops down while I am sitting on it.",
+    "category": "OTHER",
+    "priority": "MEDIUM",
+    "article": null
+  },
+  {
+    "id": "dev-11",
+    "title": "Parking space",
+    "description": "Can I get a parking space close to the entrance from next month?",
+    "category": "OTHER",
+    "priority": "LOW",
+    "article": null
+  },
+  {
+    "id": "dev-12",
+    "title": "Coffee machine leaks",
+    "description": "There is water under the coffee machine in the kitchen again.",
+    "category": "OTHER",
+    "priority": "LOW",
+    "article": null
+  },
+  {
+    "id": "dev-13",
+    "title": "Question about my payslip",
+    "description": "My overtime from November is missing on my payslip.",
+    "category": "OTHER",
+    "priority": "LOW",
+    "article": null
+  },
+  {
+    "id": "dev-14",
+    "title": "Holiday request",
+    "description": "How many days of holiday can I take over into next year?",
+    "category": "OTHER",
+    "priority": "LOW",
+    "article": null
+  },
+  {
+    "id": "dev-15",
+    "title": "Lost umbrella",
+    "description": "I left a blue umbrella in the lobby on Monday. Did anyone find it?",
+    "category": "OTHER",
+    "priority": "LOW",
+    "article": null
+  },
+  {
+    "id": "dev-16",
+    "title": "Window does not close",
+    "description": "The window next to my desk does not close any more and it rains in.",
+    "category": "OTHER",
+    "priority": "MEDIUM",
+    "article": null
+  },
+  {
+    "id": "dev-17",
+    "title": "Lift is stuck",
+    "description": "The lift stops between the first and second floor and the doors stay shut.",
+    "category": "OTHER",
+    "priority": "MEDIUM",
+    "article": null
+  },
+  {
+    "id": "dev-18",
+    "title": "New business cards",
+    "description": "My job title changed. Where can I order new business cards?",
+    "category": "OTHER",
+    "priority": "LOW",
+    "article": null
+  },
+  {
+    "id": "dev-19",
+    "title": "Lunch for a meeting",
+    "description": "I need sandwiches for twelve people on Thursday.",
+    "category": "OTHER",
+    "priority": "LOW",
+    "article": null
+  },
+  {
+    "id": "dev-20",
+    "title": "Entrance card does not open the door",
+    "description": "My entrance card stopped working at the back door this morning.",
+    "category": "OTHER",
+    "priority": "MEDIUM",
+    "article": null
+  },
+  {
+    "id": "dev-21",
+    "title": "My mobile was stolen.",
+    "description": "It got snatched while I was riding in the bus.",
+    "category": "HARDWARE",
+    "priority": "URGENT",
+    "article": "lost-device"
   }
 ]

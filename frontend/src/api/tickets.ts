@@ -71,7 +71,7 @@ export const assignTicket = ({ id, version }: AgentTicket, agentId: number) =>
 export const triageTicket = ({ id, version }: AgentTicket, category: Category | null, priority: Priority | null) =>
   sendJson<AgentTicket>('PUT', `${agentPath(id)}/triage`, { version, category, priority })
 /** `version` is the one the agent was reading when they wrote the reply, not the latest one. */
-export const replyToTicket = (id: number, version: number, body: string) =>
-  sendJson<AgentTicket>('POST', `${agentPath(id)}/replies`, { version, body })
-export const resolveTicket = ({ id, version }: AgentTicket) =>
-  sendJson<AgentTicket>('POST', `${agentPath(id)}/resolve`, { version })
+export const replyToTicket = (id: number, version: number, body: string, suggestionId?: number) =>
+  sendJson<AgentTicket>('POST', `${agentPath(id)}/replies`, { version, body, suggestionId })
+export const resolveTicket = ({ id, version }: AgentTicket, useAsExample: boolean) =>
+  sendJson<AgentTicket>('POST', `${agentPath(id)}/resolve`, { version, useAsExample })

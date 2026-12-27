@@ -22,13 +22,20 @@ public class KnowledgeSearch {
 
 	private static final int TICKETS = 2;
 
+	/** Drops weak matches when there is a clearly better one. */
+	private static final double MAX_GAP_TO_BEST = 0.05;
+
 	private final VectorStore vectors;
 
-	private final double threshold;
+	private final double articleThreshold;
 
-	KnowledgeSearch(VectorStore vectors, @Value("${helpdesk.ai.similarity-threshold}") double threshold) {
+	private final double ticketThreshold;
+
+	KnowledgeSearch(VectorStore vectors, @Value("${helpdesk.ai.article-threshold}") double articleThreshold,
+			@Value("${helpdesk.ai.ticket-threshold}") double ticketThreshold) {
 		this.vectors = vectors;
-		this.threshold = threshold;
+		this.articleThreshold = articleThreshold;
+		this.ticketThreshold = ticketThreshold;
 	}
 
 	/**
@@ -37,18 +44,19 @@ public class KnowledgeSearch {
 	 */
 	public List<Source> search(String title, String description) {
 		String query = KnowledgeIndexer.QUERY_PREFIX + title + "\n" + description;
-		List<Source> sources = new ArrayList<>(search(query, Type.ARTICLE, ARTICLES));
-		sources.addAll(search(query, Type.TICKET, TICKETS));
+		List<Source> sources = new ArrayList<>(search(query, Type.ARTICLE, ARTICLES, articleThreshold));
+		sources.addAll(search(query, Type.TICKET, TICKETS, ticketThreshold));
 		return sources;
 	}
 
-	private List<Source> search(String query, Type type, int limit) {
-		return vectors.similaritySearch(SearchRequest.builder()
+	private List<Source> search(String query, Type type, int limit, double threshold) {
+		List<Source> found = vectors.similaritySearch(SearchRequest.builder()
 			.query(query)
 			.topK(limit)
 			.similarityThreshold(threshold)
 			.filterExpression("type == '" + type + "'")
 			.build()).stream().map(KnowledgeSearch::toSource).toList();
+		return found.stream().filter(source -> source.score() >= found.getFirst().score() - MAX_GAP_TO_BEST).toList();
 	}
 
 	private static Source toSource(Document document) {

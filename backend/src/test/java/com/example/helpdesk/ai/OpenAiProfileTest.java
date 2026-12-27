@@ -13,8 +13,8 @@ import org.springframework.test.context.TestPropertySource;
 
 /** The openai profile uses the hosted API for text, and still Ollama for searching. */
 @ActiveProfiles("openai")
-@TestPropertySource(properties = { "helpdesk.ai.enabled=true", "helpdesk.ai.similarity-threshold=0.3",
-		"spring.ai.model.chat=openai", "spring.ai.model.embedding=ollama", "spring.ai.vectorstore.type=pgvector" })
+@TestPropertySource(properties = { "helpdesk.ai.enabled=true", "helpdesk.ai.article-threshold=0.3",
+		"helpdesk.ai.ticket-threshold=0.3", "spring.ai.model.chat=openai", "spring.ai.model.embedding=ollama", "spring.ai.vectorstore.type=pgvector" })
 class OpenAiProfileTest extends AiTestSupport {
 
 	private static final FakeModelServer MODEL = new FakeModelServer();

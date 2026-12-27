@@ -65,13 +65,13 @@ class AiSuggestionController {
 	record Response(boolean enabled, View suggestion) {
 	}
 
-	record View(Long id, AiSuggestion.Status status, Category category, Priority priority, String draft, String model,
-			List<UsedSource> sources, Instant createdAt) {
+	record View(Long id, AiSuggestion.Status status, Category category, Priority priority, String draft,
+			AiSuggestion.DraftUse draftUse, String model, List<UsedSource> sources, Instant createdAt) {
 
 		static View of(AiSuggestion suggestion) {
 			return new View(suggestion.getId(), suggestion.getStatus(), suggestion.getCategory(),
-					suggestion.getPriority(), suggestion.getDraft(), suggestion.getModel(), suggestion.getSources(),
-					suggestion.getCreatedAt());
+					suggestion.getPriority(), suggestion.getDraft(), suggestion.getDraftUse(),
+					suggestion.getModel(), suggestion.getSources(), suggestion.getCreatedAt());
 		}
 
 	}

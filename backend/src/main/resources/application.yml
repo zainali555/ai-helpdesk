@@ -61,4 +61,7 @@ helpdesk:
     enabled: true
     # Runs the background work. Tests and the evaluation run it step by step instead.
     schedule: true
-    similarity-threshold: 0.63
+    # How similar a source must be, up to 1. Chosen on a small set of tickets, see the tuning log in
+    # eval/README.md. Earlier tickets are stricter, because drafts copy details from them.
+    article-threshold: 0.66
+    ticket-threshold: 0.68

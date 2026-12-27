@@ -49,9 +49,10 @@ class TicketService {
 	}
 
 	@Transactional
-	void reply(Long ticketId, int version, Long agentId, String body) {
+	void reply(Long ticketId, int version, Long agentId, String body, Long suggestionId) {
 		User agent = users.findById(agentId).orElseThrow();
 		change(ticketId, version, ticket -> ticket.reply(agent, body.strip()));
+		events.publishEvent(new ReplySent(ticketId, suggestionId, body.strip()));
 	}
 
 	@Transactional

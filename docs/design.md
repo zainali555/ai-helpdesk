@@ -81,7 +81,7 @@ Backend packages: `auth`, `ticket`, `knowledge`, `ai`, `eval`. `ticket` never de
 - how often the right article ranked first, and in the top 3
 - every miss, the model used and the timings; failed calls count as wrong
 
-**Keeping the evaluation fair:** prompts and the similarity threshold are tuned only on a separate set of about 8 development examples, stored in their own file. You review the 30 labels before the first evaluation run. After that run, I don't tune anything against the 30 tickets or change labels to improve the score. If you correct a genuine label mistake later, the README will note it.
+**Keeping the evaluation fair:** prompts and the similarity threshold are tuned only on a separate set of development examples (8 at first, 21 after manual testing), stored in their own file. You review the 30 labels before the first evaluation run. After that run, I don't tune anything against the 30 tickets or change labels to improve the score. If you correct a genuine label mistake later, the README will note it.
 
 It runs locally and not in CI, because it needs the model. With 30 tickets, one ticket is worth 3.3 points, and the README will say so.
 
