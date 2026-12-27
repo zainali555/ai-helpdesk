@@ -1,4 +1,5 @@
 # Development: `docker compose up -d` starts only Postgres.
+# Everything:  `docker compose --profile app up -d --build --wait`, then open http://localhost:3000.
 services:
   postgres:
     image: pgvector/pgvector:pg17
@@ -16,6 +17,43 @@ services:
       timeout: 3s
       retries: 10
     mem_limit: 512m
+
+  backend:
+    profiles: [app]
+    build: backend
+    environment:
+      SPRING_PROFILES_ACTIVE: ${HELPDESK_PROFILES:-demo}
+      DB_URL: jdbc:postgresql://postgres:5432/helpdesk
+      DB_PASSWORD: ${DB_PASSWORD:-helpdesk}
+      # Ollama runs on the computer itself, where it can use all of its memory.
+      OLLAMA_URL: ${OLLAMA_URL:-http://host.docker.internal:11434}
+      OLLAMA_MODEL: ${OLLAMA_MODEL:-llama3.2}
+      # Only used by the openai profile.
+      OPENAI_API_KEY: ${OPENAI_API_KEY:-}
+      OPENAI_MODEL: ${OPENAI_MODEL:-}
+      OPENAI_BASE_URL: ${OPENAI_BASE_URL:-https://api.openai.com/v1}
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+    depends_on:
+      postgres:
+        condition: service_healthy
+    healthcheck:
+      # Any answer means that the application is up. Without a login it is 401.
+      test: ["CMD-SHELL", "curl -s -o /dev/null http://localhost:8080/api/auth/me"]
+      interval: 5s
+      timeout: 3s
+      retries: 30
+    mem_limit: 768m
+
+  frontend:
+    profiles: [app]
+    build: frontend
+    ports:
+      - "127.0.0.1:3000:80"
+    depends_on:
+      backend:
+        condition: service_healthy
+    mem_limit: 64m
 
 volumes:
   postgres-data:
