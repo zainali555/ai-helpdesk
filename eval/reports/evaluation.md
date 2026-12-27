@@ -4,7 +4,7 @@ Model: llama3.2. Tickets: 30. Failed calls, counted as wrong: 0.
 
 ## About this run
 
-This is the first and only run on these 30 tickets (labels committed before it in `e4c9a62`). Thresholds, prompts and labels were not changed afterwards. This section and the draft review were added after the run; the rest is generated.
+This is the first and only run on these 30 tickets (labels committed before it in `5b6d3b8`). Thresholds, prompts and labels were not changed afterwards. This section and the draft review were added after the run; the rest is generated.
 
 - **The tickets and the help articles have the same author**, so they use similar words. Real users would probably get lower scores.
 - **Some tickets resemble the example tickets** that the AI can find, for instance eval-17, eval-22 and eval-25.

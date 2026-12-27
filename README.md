@@ -121,3 +121,7 @@ None of these ideas has been applied or tested. The 30 evaluation tickets have n
 - **Give the model only help articles**, and show earlier tickets to the agent alone, so that it cannot copy from them.
 - **Improve the search** by combining it with keyword search, or by asking a model whether each source really fits.
 - **Require a confirmation** before a draft can be sent unchanged.
+
+## Licence
+
+[MIT](LICENSE)
