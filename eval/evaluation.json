@@ -1,0 +1,242 @@
+[
+  {
+    "id": "eval-1",
+    "title": "Password link no longer works",
+    "description": "I asked for a new password this morning, but when I opened the email after lunch the link had expired. I am still signed in on my laptop, so I can go on for now.",
+    "category": "ACCOUNT",
+    "priority": "MEDIUM",
+    "article": "reset-password"
+  },
+  {
+    "id": "eval-2",
+    "title": "Too many wrong passwords",
+    "description": "I mistyped my password a few times and now it says that my account is locked. I have to hand in a report before noon today.",
+    "category": "ACCOUNT",
+    "priority": "HIGH",
+    "article": "locked-account"
+  },
+  {
+    "id": "eval-3",
+    "title": "Getting a new phone next week",
+    "description": "What do I have to do so that I can still approve my sign-ins on the new phone?",
+    "category": "ACCOUNT",
+    "priority": "LOW",
+    "article": "sign-in-codes"
+  },
+  {
+    "id": "eval-4",
+    "title": "Marketing photos",
+    "description": "My manager asked me to look after the marketing photos. Can I get into the folder where they are kept?",
+    "category": "ACCOUNT",
+    "priority": "LOW",
+    "article": "folder-access"
+  },
+  {
+    "id": "eval-5",
+    "title": "I think I fell for a fake email",
+    "description": "I opened an attachment from a supplier I do not know and typed my password into the window that came up.",
+    "category": "ACCOUNT",
+    "priority": "URGENT",
+    "article": "report-phishing"
+  },
+  {
+    "id": "eval-6",
+    "title": "Somebody used my account",
+    "description": "My password was on a note on my desk. Yesterday somebody signed in as me while I was at lunch.",
+    "category": "ACCOUNT",
+    "priority": "URGENT",
+    "article": "reset-password"
+  },
+  {
+    "id": "eval-7",
+    "title": "Locked out several times a day",
+    "description": "Since I changed my password on Monday, my account gets locked two or three times a day. A quarter of an hour later it works again.",
+    "category": "ACCOUNT",
+    "priority": "MEDIUM",
+    "article": "locked-account"
+  },
+  {
+    "id": "eval-8",
+    "title": "Laptop does not react",
+    "description": "Nothing happens when I press the power button, not even with the charger connected. I have no other computer to work on.",
+    "category": "HARDWARE",
+    "priority": "HIGH",
+    "article": "laptop-power"
+  },
+  {
+    "id": "eval-9",
+    "title": "Battery is empty after an hour",
+    "description": "My laptop only lasts an hour without the charger. At my desk it is fine.",
+    "category": "HARDWARE",
+    "priority": "MEDIUM",
+    "article": null
+  },
+  {
+    "id": "eval-10",
+    "title": "Big screen not found after moving desks",
+    "description": "My laptop does not see the big screen when I connect it through the dock at my new desk. I am using the small screen for now.",
+    "category": "HARDWARE",
+    "priority": "MEDIUM",
+    "article": "external-screen"
+  },
+  {
+    "id": "eval-11",
+    "title": "Paper jam in 3.07",
+    "description": "A sheet is stuck in the printer in room 3.07 and I cannot get it out. I am printing on another floor for now.",
+    "category": "HARDWARE",
+    "priority": "MEDIUM",
+    "article": "printer-problems"
+  },
+  {
+    "id": "eval-12",
+    "title": "Left my work phone in a taxi",
+    "description": "I forgot my work phone in a taxi last night, and the taxi company has not found it.",
+    "category": "HARDWARE",
+    "priority": "URGENT",
+    "article": "lost-device"
+  },
+  {
+    "id": "eval-13",
+    "title": "Headset",
+    "description": "Could I have a headset? I will be calling more customers from next month.",
+    "category": "HARDWARE",
+    "priority": "LOW",
+    "article": null
+  },
+  {
+    "id": "eval-14",
+    "title": "Barcode scanners stopped",
+    "description": "All barcode scanners in the warehouse stopped at the same moment. The whole shift is standing still.",
+    "category": "HARDWARE",
+    "priority": "URGENT",
+    "article": null
+  },
+  {
+    "id": "eval-15",
+    "title": "Editing PDF files",
+    "description": "Is there a program for editing PDF files that I can install myself?",
+    "category": "SOFTWARE",
+    "priority": "LOW",
+    "article": "install-software"
+  },
+  {
+    "id": "eval-16",
+    "title": "Photo program will not let me in",
+    "description": "The photo program says that my licence has expired and then closes. The brochure has to go to the printing company today.",
+    "category": "SOFTWARE",
+    "priority": "HIGH",
+    "article": "software-licence"
+  },
+  {
+    "id": "eval-17",
+    "title": "Spreadsheet hangs when sorting",
+    "description": "The spreadsheet program stops responding when I sort a long list. After a restart I can go on.",
+    "category": "SOFTWARE",
+    "priority": "MEDIUM",
+    "article": "program-crashes"
+  },
+  {
+    "id": "eval-18",
+    "title": "Accounting program does not start for anyone",
+    "description": "Since the update last night nobody in our team can open the accounting program. We cannot book anything.",
+    "category": "SOFTWARE",
+    "priority": "URGENT",
+    "article": null
+  },
+  {
+    "id": "eval-19",
+    "title": "Menus in French",
+    "description": "How can I switch the menus of the text program to French? That would be easier for me.",
+    "category": "SOFTWARE",
+    "priority": "LOW",
+    "article": null
+  },
+  {
+    "id": "eval-20",
+    "title": "Cannot send email",
+    "description": "It says that my mailbox is full and my emails do not go out. I promised two customers a quote for today.",
+    "category": "SOFTWARE",
+    "priority": "HIGH",
+    "article": "mailbox-full"
+  },
+  {
+    "id": "eval-21",
+    "title": "Tidying up old email",
+    "description": "I would like to move email from a few years ago out of my inbox. What is the best way to do that?",
+    "category": "SOFTWARE",
+    "priority": "LOW",
+    "article": "mailbox-full"
+  },
+  {
+    "id": "eval-22",
+    "title": "VPN does not connect at home",
+    "description": "I am working from home. The VPN never gets past \"Connecting\", and I need a contract from the shared drive for a meeting this afternoon.",
+    "category": "NETWORK",
+    "priority": "HIGH",
+    "article": "vpn"
+  },
+  {
+    "id": "eval-23",
+    "title": "VPN on a business trip",
+    "description": "I am travelling next week and only want to read my email. Do I need the VPN for that?",
+    "category": "NETWORK",
+    "priority": "LOW",
+    "article": "vpn"
+  },
+  {
+    "id": "eval-24",
+    "title": "Wifi drops in meeting room 4.11",
+    "description": "The wifi in room 4.11 drops every few minutes. With a cable it works.",
+    "category": "NETWORK",
+    "priority": "MEDIUM",
+    "article": "wifi"
+  },
+  {
+    "id": "eval-25",
+    "title": "Whole office without wifi",
+    "description": "The wifi has been down in our whole branch office since eight. We had to send people home.",
+    "category": "NETWORK",
+    "priority": "URGENT",
+    "article": "wifi"
+  },
+  {
+    "id": "eval-26",
+    "title": "Internet for a visitor",
+    "description": "A customer is visiting us on Thursday and needs internet for a presentation. Which network can they use?",
+    "category": "NETWORK",
+    "priority": "LOW",
+    "article": "wifi"
+  },
+  {
+    "id": "eval-27",
+    "title": "Flickering light",
+    "description": "The ceiling light above my desk flickers all day. I can work, but it gives me a headache.",
+    "category": "OTHER",
+    "priority": "MEDIUM",
+    "article": null
+  },
+  {
+    "id": "eval-28",
+    "title": "Dishwasher",
+    "description": "Who empties the dishwasher on the fourth floor? It has been full since Friday.",
+    "category": "OTHER",
+    "priority": "LOW",
+    "article": null
+  },
+  {
+    "id": "eval-29",
+    "title": "Water from the ceiling",
+    "description": "Water is dripping from the ceiling onto our desks. Six of us had to stop working and leave the room.",
+    "category": "OTHER",
+    "priority": "URGENT",
+    "article": null
+  },
+  {
+    "id": "eval-30",
+    "title": "Place for my bike",
+    "description": "Is there somewhere at the office where I can lock my bike?",
+    "category": "OTHER",
+    "priority": "LOW",
+    "article": null
+  }
+]
